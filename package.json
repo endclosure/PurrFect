@@ -13,8 +13,8 @@
   },
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --linux AppImage",
-    "dist:linux": "electron-builder --linux AppImage"
+    "dist": "electron-builder --linux AppImage --publish never",
+    "dist:linux": "electron-builder --linux AppImage --publish never"
   },
   "devDependencies": {
     "electron": "^33.2.0",

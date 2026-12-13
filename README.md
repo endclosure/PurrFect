@@ -10,9 +10,16 @@ at login.
 bash <(curl -fsSL https://raw.githubusercontent.com/endclosure/Purrfect/main/scripts/install.sh)
 ```
 
-The script downloads the newest AppImage from the GitHub releases, puts it in
-`~/.local/share/purrfect`, adds the `purrfect` command to `~/.local/bin`, creates
-a desktop entry, and makes your wallpaper folder.
+The script finds a release, or builds the app from source when there is no
+release. It puts the AppImage in `~/.local/share/purrfect`, adds the `purrfect`
+command to `~/.local/bin`, creates a desktop entry, and makes your wallpaper
+folder.
+
+To install a build you made yourself:
+
+```bash
+PURRFECT_URL=$PWD/dist/Purrfect-1.0.0.AppImage bash scripts/install.sh
+```
 
 Requirements: `curl`. For live video and GIF wallpapers: `mpvpaper`. For image
 wallpapers, one of `awww`, `swww`, `hyprpaper`, `feh` or `gsettings`. Purrfect
@@ -55,7 +62,7 @@ Wayland does not let an app grab a global key. On Hyprland, add the bind line to
 your config, then run Purrfect once at login:
 
 ```
-bind = SUPER ALT P, exec, purrfect --toggle
+bind = SUPER ALT, P, exec, purrfect --toggle
 ```
 
 The Settings page shows the exact line and has a copy button. On X11 the
@@ -67,7 +74,11 @@ shortcut works without a compositor bind.
 purrfect            # open the window
 purrfect --hidden   # start in the background
 purrfect --toggle   # show or hide the window of the running app
+purrfect --version  # print the version
 ```
+
+The `purrfect` command is a small script. It runs the AppImage directly. When
+the system has no FUSE 2, it runs the AppImage unpacked instead.
 
 ## Build it yourself
 
@@ -75,6 +86,14 @@ purrfect --toggle   # show or hide the window of the running app
 npm install
 npm start           # run from source
 npm run dist:linux  # make dist/Purrfect-1.0.0.AppImage
+```
+
+The installer builds from source only when there is no release. A release is
+faster to install, so make one:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
 ```
 
 ## Make a release

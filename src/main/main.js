@@ -16,6 +16,11 @@ const args = process.argv.slice(1);
 const startHidden = args.includes('--hidden');
 const startToggle = args.includes('--toggle');
 
+if (args.includes('--version') || args.includes('-v')) {
+  process.stdout.write(`${app.getVersion()}\n`);
+  app.exit(0);
+}
+
 let mainWindow = null;
 let quitting = false;
 let keybindState = { ok: false, message: 'No shortcut set.' };
