@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data:; media-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <title>Purrfect</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <img class="logo" src="assets/logo.png" alt="Purrfect" />
+          <div class="brand-text">
+            <h1>Purrfect</h1>
+            <p>live wallpapers</p>
+          </div>
+        </div>
+
+        <button id="addBtn" class="btn primary wide">+ Add wallpaper</button>
+
+        <nav class="nav">
+          <button class="nav-item active" data-view="library">
+            Library <span id="count" class="count">0</span>
+          </button>
+          <button class="nav-item" data-view="settings">Settings</button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <button id="folderBtn" class="link">Wallpaper folder</button>
+          <button id="quitBtn" class="link">Quit Purrfect</button>
+          <p class="hint">MP4 · GIF · PNG · JPG · WEBP</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <input id="search" class="search" type="search" placeholder="Search wallpapers" spellcheck="false" />
+          <div class="topbar-right">
+            <span id="status" class="status">No wallpaper applied</span>
+            <button id="stopBtn" class="btn ghost" disabled>Stop</button>
+          </div>
+        </header>
+
+        <section id="libraryView" class="view">
+          <div id="empty" class="empty">
+            <img class="empty-logo" src="assets/logo.png" alt="" />
+            <h2>The folder is empty</h2>
+            <p>Put MP4, GIF or image files in your wallpaper folder, or add them here.</p>
+            <button id="emptyAdd" class="btn primary">Add wallpaper</button>
+            <p class="path" id="emptyPath"></p>
+          </div>
+          <div id="grid" class="grid" hidden></div>
+        </section>
+
+        <section id="settingsView" class="view" hidden>
+          <div class="panel">
+            <h2>Shortcut</h2>
+            <label class="row">
+              <span>Show Purrfect</span>
+              <input id="keybindInput" class="text-input" type="text" placeholder="SUPER ALT P" spellcheck="false" />
+            </label>
+            <p class="note" id="keybindNote"></p>
+            <div class="row">
+              <span>Compositor bind</span>
+              <button id="copyBind" class="btn ghost small">Copy</button>
+            </div>
+            <code id="hyprBind" class="code"></code>
+            <p class="note">On Wayland, add this line to your compositor config so the shortcut works.</p>
+          </div>
+
+          <div class="panel">
+            <h2>Startup</h2>
+            <label class="row">
+              <span>Start Purrfect when I log in</span>
+              <input id="autostartToggle" type="checkbox" />
+            </label>
+            <p class="note">Purrfect starts hidden and stays in the background.</p>
+          </div>
+
+          <div class="panel">
+            <h2>Playback</h2>
+            <label class="row">
+              <span>Fit mode</span>
+              <select id="fitSelect">
+                <option value="cover">Fill the screen</option>
+                <option value="contain">Fit whole wallpaper</option>
+                <option value="fill">Stretch</option>
+              </select>
+            </label>
+            <label class="row">
+              <span>Mute live wallpapers</span>
+              <input id="muteToggle" type="checkbox" checked />
+            </label>
+          </div>
+
+          <div class="panel">
+            <h2>Folder</h2>
+            <div class="row">
+              <span id="folderPath" class="path"></span>
+              <button id="settingsFolder" class="btn ghost small">Open</button>
+            </div>
+            <p class="note">Files you put in this folder show up in the library.</p>
+          </div>
+
+          <div class="panel">
+            <h2>About</h2>
+            <p class="note">Purrfect 1.0.0 — a wallpaper engine for Linux.</p>
+            <p class="note" id="appliedBy"></p>
+          </div>
+        </section>
+      </main>
+
+      <aside class="preview">
+        <div class="preview-empty" id="previewEmpty">
+          <p>Pick a wallpaper to see it here.</p>
+        </div>
+        <div class="preview-body" id="previewBody" hidden>
+          <div class="stage" id="stage"></div>
+          <div class="preview-info">
+            <h2 id="pName">—</h2>
+            <p class="meta" id="pMeta">—</p>
+            <div class="actions">
+              <button id="applyBtn" class="btn primary wide">Set as wallpaper</button>
+              <div class="row-buttons">
+                <button id="revealBtn" class="btn ghost">Show file</button>
+                <button id="removeBtn" class="btn danger">Remove</button>
+              </div>
+            </div>
+            <p id="appliedNote" class="applied"></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="renderer.js"></script>
+  </body>
+</html>
