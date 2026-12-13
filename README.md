@@ -98,12 +98,18 @@ git push origin v1.0.0
 
 ## Make a release
 
-Push a tag. GitHub Actions builds the AppImage and adds it to a release.
+Build the AppImage, push a tag, then put the file on the release:
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+npm run dist:linux
+git tag v1.0.1
+git push origin v1.0.1
+gh release create v1.0.1 dist/Purrfect-1.0.0.AppImage
 ```
+
+`.github/workflows/release.yml` does these steps on every tag. A token with the
+`workflow` scope must add that file: `gh auth refresh -s workflow`, then commit
+and push it.
 
 Install from a fork with the repo slug set:
 
